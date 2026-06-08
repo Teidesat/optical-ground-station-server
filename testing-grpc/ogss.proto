@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package telemetry;
+
+service TelemetryService {
+  rpc StreamTelemetry (stream TelemetryBatch) returns (TelemetryResponse);
+}
+
+message TelemetryBatch {
+  uint64 timestamp = 1;
+  repeated double telemetryValues = 2;
+}
+
+message TelemetryResponse {
+  bool success = 1;
+  uint64 batchesProcessed = 2;
+}
